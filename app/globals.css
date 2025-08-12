@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* You can define CSS variables for your theme here as well */
+/*
+@theme {
+  --background-image-hero: url('https://placehold.co/...');
+}
+*/
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,51 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") // Provided by Neon.tech
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  userId    String
+  eventId   String
+  tickets   Int
+  createdAt DateTime @default(now())
+
+  // Make sure relations are properly defined
+  user  User  @relation(fields: [userId], references: [id])
+  event Event @relation(fields: [eventId], references: [id])
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  mobile    String
+  address   String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  bookings  Booking[] // Relation to bookings
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  title     String
+  date      DateTime
+  location  String
+  createdAt DateTime @default(now())
+  bookings  Booking[] // Relation to bookings
+}
+model Order {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticketName  String
+  ticketPrice String
+  userId      String
+  createdAt   DateTime @default(now())
+
+  @@unique([ticketId, userId])
+}
