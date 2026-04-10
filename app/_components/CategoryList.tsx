@@ -1,10 +1,10 @@
 import Image from '@imagekit/next';
 
 const categories = [
-  { title: "Products", img: "https://ik.imagekit.io/umm198/wedding.jpg?updatedAt=1755029664843" },
-  { title: "Events", img: "https://ik.imagekit.io/umm198/speaker-9391455_1280.webp?updatedAt=1755029535017" },
-  { title: "Tickets", img: "https://ik.imagekit.io/umm198/entry-ticket-163575_1280.webp?updatedAt=1755029844472" },
-  { title: "Meetup", img: "https://ik.imagekit.io/umm198/anniversary.jpg?updatedAt=1755029666848" },
+  { title: "Products", img: "/images/category-1.jpg" },
+  { title: "Events", img: "/images/category-2.webp" },
+  { title: "Tickets", img: "/images/category-3.webp" },
+  { title: "Meetup", img: "/images/category-4.webp" },
 ];
 
 export default function CategoryList() {

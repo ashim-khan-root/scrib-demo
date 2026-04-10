@@ -9,7 +9,7 @@ import EventList from './_components/EventList';
 import MeetupList from './_components/MeetupList';
 import TicketList from './_components/TicketList';
 
-
+export const runtime = 'edge';
 
 export default function Home() {
   return (

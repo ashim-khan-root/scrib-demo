@@ -10,7 +10,7 @@ const tickets = [
     id: "vip-wedding-expo",
     name: "VIP Wedding Expo Ticket",
     price: 50,
-    img: "https://ik.imagekit.io/umm198/expo-4181112_1280.jpg?updatedAt=1754995515025",
+    img: "/images/ticket-1.jpg",
     description:
       "Exclusive VIP access to the annual wedding expo, including front-row seating, a welcome drink, and a luxury gift bag.",
   },
@@ -18,7 +18,7 @@ const tickets = [
     id: "craft-fair-pass",
     name: "Craft Fair Entry",
     price: 10,
-    img: "https://ik.imagekit.io/umm198/fair.jpg?updatedAt=1754995674677",
+    img: "/images/ticket-2.jpg",
     description:
       "General admission to the city's largest craft fair, featuring handmade goods and local artisan booths.",
   },
@@ -26,7 +26,7 @@ const tickets = [
     id: "design-show-pass",
     name: "Design Show Access",
     price: 25,
-    img: "https://ik.imagekit.io/umm198/design.jpg?updatedAt=1754995830520",
+    img: "/images/ticket-3.jpg",
     description:
       "Access to the design showcase with exhibitions, workshops, and networking opportunities for creatives.",
   },
@@ -34,7 +34,7 @@ const tickets = [
     id: "luxury-wedding-pass",
     name: "Luxury Wedding VIP",
     price: 75,
-    img: "https://ik.imagekit.io/umm198/luxury.jpg?updatedAt=1754995971741",
+    img: "/images/ticket-4.jpg",
     description:
       "Premium access to the luxury wedding showcase, with a champagne reception and exclusive vendor meetings.",
   },

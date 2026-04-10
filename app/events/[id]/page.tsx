@@ -15,28 +15,28 @@ const eventData: Record<string, {
     title: "Wedding Expo 2025",
     date: "March 15, 2025",
     location: "Doha Exhibition Center",
-    img: "https://ik.imagekit.io/umm198/architektur-4684352_1280.jpg?updatedAt=1754922243420",
+    img: "/images/event-1.jpg",
     description: "The biggest wedding expo of the year, showcasing invitation designs, dresses, and vendors.",
   },
   "craft-fair": {
     title: "Craft Fair",
     date: "April 5, 2025",
     location: "City Convention Hall",
-    img: "https://ik.imagekit.io/umm198/toppings-2110954_1280.jpg?updatedAt=1754923222649",
+    img: "/images/event-2.jpg",
     description: "Discover unique handmade crafts and support local artisans at our annual Craft Fair.",
   },
   "design-show": {
     title: "Invitation Design Show",
     date: "May 20, 2025",
     location: "Downtown Expo Center",
-    img: "https://ik.imagekit.io/umm198/wedding-invitation-3395557_1280.jpg?updatedAt=1754923355094",
+    img: "/images/event-3.jpg",
     description: "Explore the most elegant invitation designs by top designers for your special occasions.",
   },
   "luxury-weddings": {
     title: "Luxury Weddings Showcase",
     date: "June 10, 2025",
     location: "Grand Hotel Ballroom",
-    img: "https://ik.imagekit.io/umm198/wedding-1854074_1280.jpg?updatedAt=1754923506580",
+    img: "/images/event-4.jpg",
     description: "Experience the finest luxury wedding services and ideas at our exclusive showcase.",
   }
 };
