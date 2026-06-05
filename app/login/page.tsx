@@ -2,17 +2,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function LoginForm() {
+function LoginFormInner() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     const res = await signIn("credentials", {
       redirect: false,
@@ -23,9 +28,9 @@ export default function LoginForm() {
     setLoading(false);
 
     if (res?.error) {
-      alert("Invalid credentials!");
+      setError("Invalid email or password");
     } else {
-      router.push("/"); // redirect to home
+      router.push(callbackUrl);
     }
   };
 
@@ -64,6 +69,12 @@ export default function LoginForm() {
             />
           </div>
 
+          {error && (
+            <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm">
+              {error}
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={loading}
@@ -81,5 +92,13 @@ export default function LoginForm() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginForm() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <LoginFormInner />
+    </Suspense>
   );
 }

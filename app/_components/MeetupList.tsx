@@ -13,7 +13,7 @@ export default function MeetupList() {
       <h2 className="text-3xl font-bold text-center mb-8">Meetups</h2>
       <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         {meetups.map((meet) => (
-          <Link key={meet.id} href={`/meetups/${meet.id}`}>
+          <Link key={meet.id} href={`/meetup/${meet.id}`}>
             <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transform hover:scale-105 transition cursor-pointer">
               <img src={meet.img} alt={meet.name} className="w-full h-48 object-cover" />
               <div className="p-4">

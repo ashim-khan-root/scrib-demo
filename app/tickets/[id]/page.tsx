@@ -50,6 +50,7 @@ export default function TicketDetailPage() {
 
   if (!ticket) {
     notFound();
+    return null;
   }
 
   async function handleBuyNow() {
@@ -58,6 +59,8 @@ export default function TicketDetailPage() {
       router.push("/api/auth/signin");
       return;
     }
+
+    if (!ticket) return;
 
     setLoading(true);
     setOrderMsg(null);

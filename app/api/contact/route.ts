@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 
-export async function POST(req) {
+export async function POST(req: Request) {
   try {
     const { name, email, subject, message } = await req.json();
 
-    console.log("📩 New Contact Form Submission:", {
+    if (!name || !email || !message) {
+      return NextResponse.json(
+        { error: "Name, email, and message are required" },
+        { status: 400 }
+      );
+    }
+
+    console.log("New Contact Form Submission:", {
       name,
       email,
       subject,

@@ -16,6 +16,8 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadingCancel, setLoadingCancel] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -38,6 +40,9 @@ export default function OrdersPage() {
   async function handleCancel(orderId: string) {
     if (!confirm("Are you sure you want to cancel this order?")) return;
 
+    setLoadingCancel(orderId);
+    setMessage(null);
+
     try {
       const res = await fetch(`/api/orders/${orderId}`, {
         method: "DELETE",
@@ -46,13 +51,15 @@ export default function OrdersPage() {
 
       if (res.ok) {
         setOrders((prev) => prev.filter((o) => o.id !== orderId));
-        alert("Order cancelled successfully");
+        setMessage({ type: "success", text: "Order cancelled successfully" });
       } else {
-        alert(`Failed to cancel order: ${data.error || "Unknown error"}`);
+        setMessage({ type: "error", text: `Failed to cancel order: ${data.error || "Unknown error"}` });
       }
     } catch {
-      alert("Failed to cancel order");
+      setMessage({ type: "error", text: "Failed to cancel order" });
     }
+
+    setLoadingCancel(null);
   }
 
   if (status === "loading") return <p className="p-6">Loading...</p>;
@@ -68,6 +75,12 @@ export default function OrdersPage() {
 
       {!loading && orders.length === 0 && <p>No orders found.</p>}
 
+      {message && (
+        <div className={`mb-4 p-3 rounded-lg text-center ${message.type === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+          {message.text}
+        </div>
+      )}
+
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {orders.map((order) => (
           <div key={order.id} className="border rounded-lg p-4 shadow hover:shadow-lg transition">
@@ -77,12 +90,17 @@ export default function OrdersPage() {
             <p className="text-gray-600 mb-4">
               Ordered on: {new Date(order.createdAt).toLocaleString()}
             </p>
-            {/* <button
+            <button
               onClick={() => handleCancel(order.id)}
-              className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
+              disabled={loadingCancel === order.id}
+              className={`px-4 py-2 rounded font-semibold text-white transition-colors ${
+                loadingCancel === order.id
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-red-500 hover:bg-red-600"
+              }`}
             >
-              Cancel Order
-            </button> */}
+              {loadingCancel === order.id ? "Cancelling..." : "Cancel Order"}
+            </button>
           </div>
         ))}
       </div>

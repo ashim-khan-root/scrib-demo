@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/app/api/auth/auth-options";
 import prisma from "@/app/lib/prisma";
 
 export async function POST(req: Request) {
@@ -27,20 +27,27 @@ export async function POST(req: Request) {
 
     const { ticketId, ticketName, ticketPrice } = await req.json();
 
-    if (!ticketId || !ticketName || !ticketPrice) {
+    if (!ticketId || !ticketName || ticketPrice == null) {
       return NextResponse.json(
         { error: "Missing ticketId, ticketName or ticketPrice" },
         { status: 400 }
       );
     }
 
-    // Create order
+    const price = Number(ticketPrice);
+    if (isNaN(price) || price < 0) {
+      return NextResponse.json(
+        { error: "Invalid ticket price" },
+        { status: 400 }
+      );
+    }
+
     const order = await prisma.order.create({
       data: {
         userId: user.id,
         ticketId,
         ticketName,
-        ticketPrice: ticketPrice.toString(),
+        ticketPrice: price,
       },
     });
 
@@ -51,10 +58,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("Order creation error:", error);
     return NextResponse.json(
-      {
-        error: "Failed to create order",
-        details: error instanceof Error ? error.message : String(error),
-      },
+      { error: "Failed to create order" },
       { status: 500 }
     );
   }

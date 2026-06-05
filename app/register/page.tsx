@@ -12,6 +12,7 @@ export default function RegisterPage() {
     address: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -25,11 +26,24 @@ export default function RegisterPage() {
     setLoading(true);
     setMessage(null);
 
+    if (form.password !== form.confirmPassword) {
+      setMessage({ type: "error", text: "Passwords do not match" });
+      setLoading(false);
+      return;
+    }
+
+    if (form.password.length < 6) {
+      setMessage({ type: "error", text: "Password must be at least 6 characters" });
+      setLoading(false);
+      return;
+    }
+
     try {
+      const { confirmPassword, ...submitData } = form;
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(submitData),
       });
 
       const data = await res.json();
@@ -54,6 +68,7 @@ export default function RegisterPage() {
     { name: "address", type: "text", placeholder: "Address", icon: Home },
     { name: "email", type: "email", placeholder: "Email Address", icon: Mail },
     { name: "password", type: "password", placeholder: "Password", icon: Lock },
+    { name: "confirmPassword", type: "password", placeholder: "Confirm Password", icon: Lock },
   ];
 
   return (

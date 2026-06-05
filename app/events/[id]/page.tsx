@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useSession, signIn } from "next-auth/react";
+import { useSession } from "next-auth/react";
 
 const eventData: Record<string, {
   title: string;
@@ -63,7 +63,7 @@ export default function EventDetailsPage() {
     if (status === "authenticated") {
       router.push(`/events/${id}/book`);
     } else {
-      router.push(`/login`); // Redirect to login if not authenticated
+      router.push(`/login?callbackUrl=/events/${id}/book`);
     }
   }
 

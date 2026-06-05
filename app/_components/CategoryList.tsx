@@ -1,5 +1,3 @@
-import Image from '@imagekit/next';
-
 const categories = [
   { title: "Products", img: "/images/category-1.jpg" },
   { title: "Events", img: "/images/category-2.webp" },

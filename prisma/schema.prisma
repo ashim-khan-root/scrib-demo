@@ -29,23 +29,28 @@ model User {
   password  String
   createdAt DateTime @default(now())
   bookings  Booking[] // Relation to bookings
+  orders    Order[]   // Relation to orders
 }
 
 model Event {
-  id        String   @id @default(cuid())
-  title     String
-  date      DateTime
-  location  String
-  createdAt DateTime @default(now())
-  bookings  Booking[] // Relation to bookings
+  id               String   @id @default(cuid())
+  title            String
+  description      String   @default("")
+  date             DateTime
+  location         String
+  ticketsAvailable Int      @default(0)
+  createdAt        DateTime @default(now())
+  bookings         Booking[] // Relation to bookings
 }
 model Order {
   id          String   @id @default(cuid())
   ticketId    String
   ticketName  String
-  ticketPrice String
+  ticketPrice Float
   userId      String
   createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
 
   @@unique([ticketId, userId])
 }

@@ -49,11 +49,10 @@ export default function EventBookingPage() {
         throw new Error(data.error || "Booking failed");
       }
 
-      alert("Booking successful!");
+      setError("");
       router.push("/bookings");
     } catch (err: any) {
       setError(err.message || "Something went wrong");
-      alert(err.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -61,7 +60,7 @@ export default function EventBookingPage() {
 
   return (
     <div className="container mx-auto pt-30 max-w-md">
-      <h1 className="text-3xl font-bold mb-4">Book Your Spot for {id}</h1>
+      <h1 className="text-3xl font-bold mb-4">Book Your Spot</h1>
       
       {error && (
         <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-lg">

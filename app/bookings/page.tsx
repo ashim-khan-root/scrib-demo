@@ -3,12 +3,21 @@
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 
+type Booking = {
+  id: string;
+  tickets: number;
+  createdAt: string;
+  event: {
+    title: string;
+  };
+};
+
 export default function BookingsPage() {
   const { data: session, status } = useSession();
-  const [bookings, setBookings] = useState([]);
-  const [loadingCancel, setLoadingCancel] = useState(null); // booking id being canceled
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loadingCancel, setLoadingCancel] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  // Fetch bookings on auth
   useEffect(() => {
     if (status === "authenticated") {
       fetch("/api/bookings")
@@ -31,11 +40,11 @@ export default function BookingsPage() {
       </div>
     );
 
-  // Cancel booking handler
-  const handleCancel = async (bookingId) => {
+  const handleCancel = async (bookingId: string) => {
     if (!confirm("Are you sure you want to cancel this booking?")) return;
 
     setLoadingCancel(bookingId);
+    setMessage(null);
 
     try {
       const res = await fetch(`/api/bookings/${bookingId}`, {
@@ -43,11 +52,10 @@ export default function BookingsPage() {
       });
       if (!res.ok) throw new Error("Failed to cancel booking");
 
-      // Remove booking from UI
       setBookings((prev) => prev.filter((b) => b.id !== bookingId));
-      alert("Booking cancelled successfully");
-    } catch (error) {
-      alert("Failed to cancel booking");
+      setMessage({ type: "success", text: "Booking cancelled successfully" });
+    } catch {
+      setMessage({ type: "error", text: "Failed to cancel booking" });
     }
 
     setLoadingCancel(null);
@@ -57,10 +65,15 @@ export default function BookingsPage() {
     <div className="container mx-auto p-6 max-w-4xl">
       <h1 className="text-4xl font-semibold mb-8 text-center">Your Bookings</h1>
 
+      {message && (
+        <div className={`mb-4 p-3 rounded-lg text-center ${message.type === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+          {message.text}
+        </div>
+      )}
+
       {bookings.length === 0 ? (
         <p className="text-center text-gray-600 text-lg">No bookings found.
-        <a href="/"> Book Now </a></p>
-        
+        <a href="/" className="text-indigo-600 hover:underline"> Book Now </a></p>
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
           {bookings.map((b) => (
@@ -79,7 +92,7 @@ export default function BookingsPage() {
                 </p>
               </div>
 
-              {/* <button
+              <button
                 onClick={() => handleCancel(b.id)}
                 disabled={loadingCancel === b.id}
                 className={`mt-4 py-2 px-4 rounded font-semibold text-white transition-colors ${
@@ -89,7 +102,7 @@ export default function BookingsPage() {
                 }`}
               >
                 {loadingCancel === b.id ? "Cancelling..." : "Cancel Booking"}
-              </button> */}
+              </button>
             </div>
           ))}
         </div>

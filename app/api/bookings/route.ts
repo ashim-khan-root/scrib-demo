@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { PrismaClient } from "@prisma/client";
-// import prisma from "@/app/lib/prisma";
-
-const prisma = new PrismaClient();
+import { authOptions } from "@/app/api/auth/auth-options";
+import prisma from "@/app/lib/prisma";
 
 export async function POST(req: Request) {
   try {
@@ -44,29 +41,24 @@ export async function POST(req: Request) {
       );
     }
 
-    await prisma.event.upsert({
-  where: { id: eventId },
-  update: {}, // no update if exists
-  create: {
-    id: eventId,
-    title: eventId,               // fallback title (you can customize)
-    date: new Date(),             // fallback date (now)
-    location: "Unknown",          // fallback location
-    // do not include description as it's not a field
-  },
-});
+    const eventExists = await prisma.event.findUnique({ where: { id: eventId } });
+    if (!eventExists) {
+      return NextResponse.json(
+        { error: "Event not found. Please select a valid event." },
+        { status: 404 }
+      );
+    }
 
-// Create the booking
-const booking = await prisma.booking.create({
-  data: {
-    userId: user.id,
-    eventId,
-    tickets,
-  },
-  include: {
-    event: true,
-  },
-});
+    const booking = await prisma.booking.create({
+      data: {
+        userId: user.id,
+        eventId,
+        tickets,
+      },
+      include: {
+        event: true,
+      },
+    });
 
     return NextResponse.json(
       { message: "Booking confirmed successfully", booking },
@@ -113,42 +105,5 @@ export async function GET() {
     );
   }
 }
-export async function DELETE(req: Request, { params }) {
-  try {
-    const session = await getServerSession(authOptions);
 
-    if (!session || !session.user?.email) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
-
-    if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
-    }
-
-    const bookingId = Number(params.id);
-    if (isNaN(bookingId)) {
-      return NextResponse.json({ error: "Invalid booking ID" }, { status: 400 });
-    }
-
-    // Delete booking only if it belongs to the logged-in user
-    await prisma.booking.deleteMany({
-      where: {
-        id: bookingId,
-        userId: user.id,
-      },
-    });
-
-    return NextResponse.json({ message: "Booking cancelled successfully" });
-  } catch (error) {
-    console.error("Cancel booking error:", error);
-    return NextResponse.json(
-      { error: "Failed to cancel booking" },
-      { status: 500 }
-    );
-  }
-}
 
